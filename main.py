@@ -7,7 +7,8 @@ Contract
 * The output directory is created (recursively) if it does not exist.
 * The file contains ``ENTRY_TEXT`` as UTF-8, with no trailing newline and
   no newline translation, so the bytes are identical on every platform.
-* ``ENTRY_TEXT`` is 163 characters, within the 200-character cap.
+* ``ENTRY_TEXT`` is 180 characters (182 bytes in UTF-8, due to the em dash),
+  within the 200-character cap.
 * Exits 0 on success; a filesystem error propagates as a non-zero exit.
 """
 
@@ -15,9 +16,9 @@ import os
 from pathlib import Path
 
 ENTRY_TEXT = (
-    "It works on my machine — at 9:01 the CEO double-clicked, prod lacked the "
-    "env var living only in final_v2_REAL.env, so congratulations: my laptop "
-    "is production now."
+    "It works on my machine — at 11:15, with Product watching, prod's first "
+    "user wasn't id=1; locally the seed made me user 1, so 'personalized' "
+    "meant hard-coded to me; 167 tests green."
 )
 
 OUTPUT_FILENAME = "entry.txt"
